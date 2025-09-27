@@ -1,0 +1,77 @@
+# FastAPI e dependências web
+fastapi>=0.104.0
+uvicorn>=0.24.0
+python-multipart>=0.0.6
+websockets>=12.0  # Para WebSocket real-time
+
+# Processamento de documentos
+pypdf>=3.17.0  # Leitor de PDF compatível com Windows
+pdfplumber>=0.10.0  # Extração avançada de texto de PDF
+
+# Utilitários
+pydantic>=2.5.0
+pydantic-settings>=2.1.0
+python-dotenv>=1.0.0
+aiofiles>=23.2.0
+httpx>=0.25.0
+
+# Processamento assíncrono
+redis>=5.0.0
+
+# Logging e monitoramento
+loguru>=0.7.0
+
+# Banco de dados vetorial (versão simplificada)
+numpy>=1.24.0
+requests>=2.31.0
+
+# ================================
+# 🚀 AI-TAMAGO DEPENDENCIES
+# ================================
+
+# Banco de dados
+# sqlite3 - Built-in Python, para persistência local (não precisa instalar)
+aiosqlite>=0.19.0  # SQLite assíncrono
+
+# Machine Learning e NLP
+scikit-learn>=1.3.0  # Para análise de sentimentos e clustering
+nltk>=3.8.1  # Processamento de linguagem natural
+textblob>=0.17.1  # Análise de sentimentos simples
+transformers>=4.35.0  # Para modelos de linguagem avançados (opcional)
+
+# Análise de dados e matemática
+pandas>=2.1.0  # Manipulação de dados
+scipy>=1.11.0  # Computação científica
+matplotlib>=3.7.0  # Visualização (para métricas)
+
+# Processamento de tempo e agendamento
+apscheduler>=3.10.0  # Agendamento de tarefas
+python-dateutil>=2.8.0  # Manipulação de datas
+
+# Validação e serialização
+marshmallow>=3.20.0  # Serialização adicional
+jsonschema>=4.19.0  # Validação de JSON
+
+# Criptografia e segurança
+cryptography>=41.0.0  # Para hash e criptografia de dados sensíveis
+
+# Utilitários avançados
+more-itertools>=10.1.0  # Utilitários para iteração
+python-slugify>=8.0.0  # Para geração de IDs amigáveis
+uuid>=1.30  # Geração de UUIDs
+
+# Monitoramento e métricas
+psutil>=5.9.0  # Monitoramento de sistema
+memory-profiler>=0.61.0  # Profiling de memória
+
+# Desenvolvimento e testes
+pytest>=7.4.0  # Framework de testes
+pytest-asyncio>=0.21.0  # Testes assíncronos
+pytest-cov>=4.1.0  # Coverage de testes
+black>=23.9.0  # Formatação de código
+flake8>=6.1.0  # Linting
+mypy>=1.6.0  # Type checking
+
+# Opcional: Para funcionalidades avançadas
+# torch>=2.1.0  # PyTorch para ML avançado (comentado por ser pesado)
+# tensorflow>=2.14.0  # TensorFlow alternativo (comentado por ser pesado)

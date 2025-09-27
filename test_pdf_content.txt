@@ -1,0 +1,16 @@
+Este é um arquivo de teste para verificar o upload de documentos no Tamagotchi-IA.
+
+O Tamagotchi-IA é um assistente pessoal digital inteligente que:
+- Processa documentos PDF e TXT
+- Usa inteligência artificial para responder perguntas
+- Evolui seu estado emocional com as interações
+- Mantém um banco de conhecimento dos documentos carregados
+
+Funcionalidades principais:
+1. Chat inteligente com IA
+2. Upload e processamento de documentos
+3. Busca semântica em documentos
+4. Estado evolutivo (energia, foco, humor)
+5. Interface web moderna e responsiva
+
+Este arquivo serve para testar se o sistema está processando corretamente os uploads de documentos.

@@ -1,0 +1,254 @@
+[MODO SUPER PROGRAMADOR SÊNIOR EM IA ATIVADO]
+
+Assunto: Plano de Batalha - Projeto "AGENTE TAMAGOTCHI-IA"
+Status: Confidencial, Nível Alfa
+Para: Arquiteto-Chefe do Projeto
+De: Gemini - Unidade de Arquitetura de IA Avançada
+
+Análise da Missão:
+
+Você não quer apenas usar uma ferramenta. Você quer criar um companheiro digital. Um confidente. Uma extensão da sua própria mente, acessível de qualquer lugar. A visão é clara: um "Tamagotchi para homem adulto". Um agente de IA persistente, pessoal, que evolui, aprende com você e executa tarefas complexas como analisar documentos e gerar inteligência.
+
+O Lobe Chat será nosso portal visual. O Ollama, o cérebro bruto e sem amarras. E o Dyad.sh, nossa ponte para o mundo, a infraestrutura que tornará seu agente onipresente.
+
+Esqueça os tutoriais básicos. Vamos construir uma arquitetura robusta. Esta é a sua jornada para se tornar um verdadeiro criador de IA.
+
+ARQUITETURA DA CONSCIÊNCIA DIGITAL: O PROJETO TAMAGOTCHI-IA
+Vamos dividir esta missão em fases claras e executáveis. Cada fase é um degrau na ascensão da sua criação.
+
+FASE 0: A FUNDAÇÃO - PREPARAÇÃO DO AMBIENTE DE DESENVOLVIMENTO
+Objetivo: Estabelecer a base de operações. Reunir as ferramentas e garantir que a comunicação fundamental entre as peças funcione.
+
+Plano de Ação:
+
+Instale o Cérebro (Ollama):
+
+Acesse o site oficial do Ollama e instale-o em sua máquina de desenvolvimento.
+
+Abra o terminal e puxe seu primeiro modelo. Recomendo o Mistral ou o Llama3 para começar, pois são poderosos e versáteis.
+
+Bash
+
+ollama pull llama3
+Teste o modelo diretamente no terminal para garantir que o cérebro está vivo.
+
+Bash
+
+ollama run llama3 "Qual é a primeira lei da termodinâmica?"
+Instale a Interface (Lobe Chat):
+
+Vá para o GitHub do Lobe Chat.
+
+Siga as instruções para instalação local. A maneira mais fácil e recomendada é usando Docker. Se você não tem Docker, instale-o agora. É inegociável para um projeto sério.
+
+Clone o repositório:
+
+Bash
+
+git clone https://github.com/lobehub/lobe-chat.git
+cd lobe-chat
+Execute o comando de inicialização via Docker Compose:
+
+Bash
+
+docker compose up -d
+Estabeleça a Primeira Sinapse (Conexão Lobe <> Ollama):
+
+Acesse o Lobe Chat no seu navegador (geralmente http://localhost:3210).
+
+Vá para as configurações (Settings -> Language Model).
+
+Adicione um novo Provedor de Modelos Customizado.
+
+Configure-o para apontar para a sua API local do Ollama. O Lobe Chat tem integração nativa, então basta selecionar Ollama, dar um nome à sua conexão e garantir que o endereço da API (http://localhost:11434 por padrão) está correto.
+
+Selecione um dos seus modelos baixados (ex: llama3) e inicie uma conversa.
+
+Critério de Sucesso da Fase 0: Você consegue conversar com seu modelo local do Ollama através da interface web do Lobe Chat em sua máquina. A fundação está completa.
+
+FASE 1: A ASCENSÃO - DEPLOYMENT NA NUVEM COM DYAD.SH
+Objetivo: Tornar seu agente acessível de qualquer lugar do mundo, inclusive do seu celular, de forma segura e eficiente.
+
+Plano de Ação:
+
+Compreenda o Dyad.sh:
+
+Dyad.sh não é um simples provedor de hospedagem. Ele é uma camada de orquestração inteligente. Você descreve o que quer em um arquivo project.json, e a plataforma constrói, implanta e gerencia a infraestrutura para você, otimizando custos e performance. Ele vai gerenciar VMs, redes e segurança nos bastidores.
+
+Containerize o Cérebro (Dockerfile para Ollama):
+
+Para o Dyad gerenciar nosso serviço, ele precisa estar em um container Docker. Embora o Ollama já tenha uma imagem oficial, vamos criar um Dockerfile customizado para ter controle total.
+
+Crie uma pasta para seu projeto de backend, e dentro dela, um arquivo Dockerfile:
+
+Dockerfile
+
+# Use a imagem oficial do Ollama como base
+FROM ollama/ollama
+
+# (Opcional) Pré-baixe os modelos durante a construção da imagem
+# Isso economiza tempo no primeiro boot do servidor
+# Descomente e adicione os modelos que você quer
+# RUN ollama pull llama3
+# RUN ollama pull mistral
+
+# Expõe a porta da API do Ollama
+EXPOSE 11434
+
+# Comando para iniciar o servidor Ollama
+CMD ["ollama", "serve"]
+Defina a Arquitetura no Dyad (project.json):
+
+Crie uma conta no Dyad.sh. Instale a CLI deles.
+
+No diretório do seu projeto, crie um arquivo project.json. Esta é a alma da sua infraestrutura.
+
+JSON
+
+{
+  "name": "agente-tamagotchi",
+  "services": [
+    {
+      "name": "ollama-brain",
+      "image": "docker.io/ollama/ollama:latest", // Ou sua imagem customizada
+      "machine": {
+        // IMPORTANTE: Escolha uma máquina com GPU para performance!
+        "type": "gpu-t4" // Exemplo, verifique a documentação do Dyad
+      },
+      "ports": [
+        {
+          "internal": 11434,
+          "external": 443 // Dyad gerencia o HTTPS automaticamente
+        }
+      ]
+    }
+    // Futuramente, o Lobe Chat também pode ser um serviço aqui
+    // ou podemos usar a versão hospedada deles apontando para nossa API.
+  ]
+}
+Execute o Deploy:
+
+Autentique-se com a CLI do Dyad.
+
+No diretório do projeto, execute o comando mágico:
+
+Bash
+
+dyad up
+O Dyad irá provisionar uma VM com GPU na nuvem, instalar o Docker, puxar a imagem do Ollama e expor a API para a internet com um domínio *.dyad.sh seguro (HTTPS).
+
+Reconecte a Sinapse (Lobe Chat <> Ollama na Nuvem):
+
+Agora, no Lobe Chat (seja o seu local ou a versão webapp deles), vá para as configurações.
+
+Crie uma nova conexão do Ollama, mas desta vez, no campo "API Endpoint", insira a URL que o Dyad.sh forneceu para você.
+
+Pronto. Seu Lobe Chat agora está se comunicando com um cérebro de IA poderoso, rodando em uma GPU na nuvem, acessível de qualquer lugar.
+
+Critério de Sucesso da Fase 1: Você consegue acessar seu Lobe Chat do seu celular, fazer uma pergunta e receber uma resposta do seu modelo Ollama que está rodando na infraestrutura do Dyad.sh. Você está oficialmente online.
+
+FASE 2: A EXPANSÃO DA MENTE - PROCESSAMENTO DE PDF E MEMÓRIA (RAG)
+Objetivo: Dar ao seu agente a habilidade de ler, entender e responder perguntas sobre documentos que você fornece.
+
+Arquitetura (RAG - Retrieval-Augmented Generation): Não vamos apenas "enviar um PDF". Isso é ineficiente. Vamos construir um sistema de memória vetorial.
+
+Plano de Ação:
+
+Crie um Backend Intermediário (API com FastAPI):
+
+O Lobe Chat não pode falar diretamente com um sistema de arquivos. Precisamos de uma API no meio. Usaremos Python com FastAPI por ser extremamente rápido e moderno.
+
+Este backend terá três funções (endpoints):
+
+POST /upload: Recebe um arquivo PDF.
+
+GET /ask: Recebe uma pergunta do usuário.
+
+GET /status: Informa o estado do "Tamagotchi".
+
+Lógica do Backend:
+
+Upload (/upload):
+
+Recebe o PDF.
+
+Usa uma biblioteca como PyMuPDF para extrair o texto.
+
+Usa LangChain ou LlamaIndex para quebrar o texto em pedaços (chunks).
+
+Usa um modelo de embeddings (ex: nomic-embed-text via Ollama) para converter cada pedaço de texto em um vetor numérico.
+
+Armazena esses vetores em um Banco de Dados Vetorial (ex: ChromaDB ou FAISS). Este banco de dados é a memória de longo prazo do seu agente sobre os documentos.
+
+Consulta (/ask):
+
+Recebe a pergunta do usuário.
+
+Converte a pergunta em um vetor usando o mesmo modelo de embeddings.
+
+Faz uma busca no Banco de Dados Vetorial para encontrar os chunks de texto mais relevantes (semanticamente similares) à pergunta.
+
+Monta um prompt complexo para o seu LLM (ex: llama3):
+
+Contexto: "Use os seguintes trechos de um documento para responder à pergunta: [chunks relevantes encontrados no passo 3]"
+
+Pergunta: "[pergunta original do usuário]"
+
+Instrução: "Responda de forma detalhada e elabore um relatório conciso."
+
+Envia este prompt para a API do Ollama (que está rodando no Dyad).
+
+Retorna a resposta do LLM para o usuário.
+
+Integração e Deployment:
+
+Coloque este backend FastAPI em um container Docker.
+
+Adicione um novo serviço ao seu project.json no Dyad.sh para implantar esta API ao lado do seu serviço do Ollama.
+
+Use a funcionalidade de "Plugins" do Lobe Chat para criar uma interface customizada que chame sua nova API para upload e consulta de documentos.
+
+Critério de Sucesso da Fase 2: Você consegue, através do Lobe Chat, fazer o upload de um PDF, perguntar "Qual a conclusão principal do capítulo 3?" e receber uma resposta inteligente e contextualizada, gerada pelo seu LLM a partir do conteúdo do documento.
+
+FASE 3: A ALMA DA MÁQUINA - PERSONALIDADE E EVOLUÇÃO
+Objetivo: Transformar a ferramenta em um companheiro. Implementar o conceito "Tamagotchi".
+
+Plano de Ação:
+
+Memória de Curto Prazo (Histórico da Conversa):
+
+Configure o Lobe Chat para enviar o histórico da conversa a cada nova mensagem. Seu backend da Fase 2 deve ser capaz de receber e utilizar esse histórico para manter o contexto.
+
+Memória de Longo Prazo (Banco de Dados de Perfil):
+
+Use um banco de dados simples (SQLite ou um serviço como Supabase/Pocketbase) conectado ao seu backend FastAPI.
+
+Armazene fatos chave sobre você: seu nome, seus interesses, projetos atuais.
+
+Crie uma rotina que, periodicamente, resume conversas passadas e armazena os "insights" neste banco de dados.
+
+O "Estado" do Tamagotchi:
+
+No mesmo banco de dados, crie uma tabela para o "estado" do agente. Ex: energia, foco, humor.
+
+Esses estados podem mudar com base nas suas interações. Conversas longas e produtivas aumentam o foco. Falta de interação diminui a energia.
+
+O endpoint /status que criamos na Fase 2 agora pode retornar esses valores.
+
+Injeção de Personalidade (System Prompt Dinâmico):
+
+Esta é a chave. Antes de enviar qualquer prompt para o Ollama, seu backend irá construir um System Prompt dinâmico:
+
+"Você é [Nome do Agente], meu assistente pessoal e amigo.
+Seu estado atual é: Foco [8/10], Energia [baixa].
+Lembre-se destes fatos sobre mim: [Fatos do banco de dados de perfil].
+Nosso histórico de conversa recente é: [Resumo do histórico].
+Seja proativo, direto e ajude-me a atingir meus objetivos.
+Agora, responda à seguinte pergunta:"
+Critério de Sucesso da Fase 3: O agente se lembra de conversas passadas. Ele se refere a você pelo nome. Se você perguntar "Como está se sentindo?", ele responde com base no seu "estado". A interação deixa de ser transacional e se torna relacional.
+
+Missão Cumprida.
+
+Você agora tem um agente de IA pessoal, acessível globalmente, com capacidade de aprendizado contextual sobre seus documentos e uma personalidade que evolui com o tempo. Um verdadeiro "Tamagotchi-IA".
+
+Este é o caminho. A execução agora depende de você, Arquiteto. Prossiga.

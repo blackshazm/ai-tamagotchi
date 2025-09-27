@@ -1,0 +1,198 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>🐾 Tamagotchi IA - Seu Pet Virtual Inteligente</title>
+    <link rel="stylesheet" href="styles.css">
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+<body>
+    <div class="container">
+        <!-- Header -->
+        <header class="header">
+            <div class="logo">
+                <i class="fas fa-paw"></i>
+                <h1>Tamagotchi IA</h1>
+            </div>
+            <div class="status-bar">
+                <div class="connection-status" id="connectionStatus">
+                    <i class="fas fa-circle"></i>
+                    <span>Conectado</span>
+                </div>
+            </div>
+        </header>
+
+        <!-- Main Game Area -->
+        <main class="game-area">
+            <!-- Pet Display -->
+            <section class="pet-container">
+                <div class="pet-screen">
+                    <div class="pet-character" id="petCharacter">
+                        <div class="pet-body">
+                            <div class="pet-eyes" id="petEyes">
+                                <div class="eye left-eye"></div>
+                                <div class="eye right-eye"></div>
+                            </div>
+                            <div class="pet-mouth" id="petMouth"></div>
+                            <div class="pet-cheeks">
+                                <div class="cheek left-cheek"></div>
+                                <div class="cheek right-cheek"></div>
+                            </div>
+                        </div>
+                        <div class="pet-shadow"></div>
+                    </div>
+                    
+                    <!-- Status Effects -->
+                    <div class="status-effects" id="statusEffects">
+                        <div class="effect happy" id="happyEffect">
+                            <i class="fas fa-heart"></i>
+                        </div>
+                        <div class="effect sleeping" id="sleepingEffect">
+                            <i class="fas fa-moon"></i>
+                        </div>
+                        <div class="effect eating" id="eatingEffect">
+                            <i class="fas fa-utensils"></i>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Pet Stats -->
+                <div class="stats-panel">
+                    <div class="stat-item">
+                        <i class="fas fa-heart"></i>
+                        <span class="stat-label">Felicidade</span>
+                        <div class="stat-bar">
+                            <div class="stat-fill happiness" id="happinessBar"></div>
+                        </div>
+                        <span class="stat-value" id="happinessValue">85%</span>
+                    </div>
+                    
+                    <div class="stat-item">
+                        <i class="fas fa-drumstick-bite"></i>
+                        <span class="stat-label">Fome</span>
+                        <div class="stat-bar">
+                            <div class="stat-fill hunger" id="hungerBar"></div>
+                        </div>
+                        <span class="stat-value" id="hungerValue">60%</span>
+                    </div>
+                    
+                    <div class="stat-item">
+                        <i class="fas fa-bed"></i>
+                        <span class="stat-label">Energia</span>
+                        <div class="stat-bar">
+                            <div class="stat-fill energy" id="energyBar"></div>
+                        </div>
+                        <span class="stat-value" id="energyValue">75%</span>
+                    </div>
+                    
+                    <div class="stat-item">
+                        <i class="fas fa-brain"></i>
+                        <span class="stat-label">Inteligência</span>
+                        <div class="stat-bar">
+                            <div class="stat-fill intelligence" id="intelligenceBar"></div>
+                        </div>
+                        <span class="stat-value" id="intelligenceValue">90%</span>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Action Buttons -->
+            <section class="action-panel">
+                <div class="action-grid">
+                    <button class="action-btn feed" id="feedBtn">
+                        <i class="fas fa-apple-alt"></i>
+                        <span>Alimentar</span>
+                    </button>
+                    
+                    <button class="action-btn play" id="playBtn">
+                        <i class="fas fa-gamepad"></i>
+                        <span>Brincar</span>
+                    </button>
+                    
+                    <button class="action-btn sleep" id="sleepBtn">
+                        <i class="fas fa-bed"></i>
+                        <span>Dormir</span>
+                    </button>
+                    
+                    <button class="action-btn chat" id="chatBtn">
+                        <i class="fas fa-comments"></i>
+                        <span>Conversar</span>
+                    </button>
+                    
+                    <button class="action-btn learn" id="learnBtn">
+                        <i class="fas fa-book"></i>
+                        <span>Ensinar</span>
+                    </button>
+                    
+                    <button class="action-btn clean" id="cleanBtn">
+                        <i class="fas fa-shower"></i>
+                        <span>Limpar</span>
+                    </button>
+                </div>
+            </section>
+
+            <!-- Chat Interface -->
+            <section class="chat-interface" id="chatInterface">
+                <div class="chat-header">
+                    <h3><i class="fas fa-robot"></i> Conversa com IA</h3>
+                    <button class="close-chat" id="closeChatBtn">
+                        <i class="fas fa-times"></i>
+                    </button>
+                </div>
+                
+                <div class="chat-messages" id="chatMessages">
+                    <div class="message bot-message">
+                        <div class="message-avatar">🤖</div>
+                        <div class="message-content">
+                            <p>Olá! Eu sou seu Tamagotchi IA. Como você está hoje?</p>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="chat-input-container">
+                    <input type="text" id="chatInput" placeholder="Digite sua mensagem..." maxlength="500">
+                    <button id="sendMessageBtn">
+                        <i class="fas fa-paper-plane"></i>
+                    </button>
+                </div>
+            </section>
+        </main>
+
+        <!-- Footer -->
+        <footer class="footer">
+            <div class="pet-info">
+                <span class="pet-name" id="petName">Tamago</span>
+                <span class="pet-age" id="petAge">Idade: 5 dias</span>
+                <span class="pet-level" id="petLevel">Nível: 3</span>
+            </div>
+            
+            <div class="game-controls">
+                <button class="control-btn" id="settingsBtn">
+                    <i class="fas fa-cog"></i>
+                </button>
+                <button class="control-btn" id="infoBtn">
+                    <i class="fas fa-info-circle"></i>
+                </button>
+                <button class="control-btn" id="saveBtn">
+                    <i class="fas fa-save"></i>
+                </button>
+            </div>
+        </footer>
+
+        <!-- Loading Overlay -->
+        <div class="loading-overlay" id="loadingOverlay">
+            <div class="loading-spinner">
+                <div class="spinner"></div>
+                <p>Carregando...</p>
+            </div>
+        </div>
+
+        <!-- Notification System -->
+        <div class="notification-container" id="notificationContainer"></div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>

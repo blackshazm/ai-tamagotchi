@@ -1,0 +1,25 @@
+GUIA DO TAMAGOTCHI-IA
+
+O que é o Tamagotchi-IA?
+O Tamagotchi-IA é um assistente pessoal digital inteligente que combina a nostalgia dos Tamagotchis clássicos com tecnologia moderna de inteligência artificial.
+
+Principais Funcionalidades:
+1. Upload e processamento de documentos PDF
+2. Chat interativo com IA
+3. Interface moderna e responsiva
+4. Sistema de estados emocionais (energia, foco, humor)
+5. Aprendizado baseado em interações
+
+Como usar:
+- Faça upload de documentos PDF para que o Tamagotchi-IA possa aprender
+- Converse através do chat para fazer perguntas
+- Observe como o estado emocional do Tamagotchi evolui
+- Aproveite a interface moderna e intuitiva
+
+Tecnologias utilizadas:
+- Backend: Python com FastAPI
+- Frontend: HTML5, CSS3, JavaScript
+- Processamento de documentos: PyPDF2
+- Interface responsiva com animações CSS
+
+O Tamagotchi-IA representa a evolução dos assistentes digitais, combinando funcionalidade avançada com uma experiência de usuário envolvente e nostálgica.

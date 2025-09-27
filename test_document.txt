@@ -1,0 +1,11 @@
+﻿TESTE DE DOCUMENTO PDF
+
+Este é um documento PDF de teste para verificar a funcionalidade de upload do Tamagotchi-IA.
+
+Conteúdo do teste:
+- Upload de arquivos PDF
+- Processamento de texto
+- Integração com FAISS
+- Busca semântica
+
+O Tamagotchi-IA deve conseguir processar este documento e responder perguntas sobre seu conteúdo.
